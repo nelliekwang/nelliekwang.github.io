@@ -16,6 +16,7 @@ This repository is public. Never commit drafts, phone numbers, addresses or awar
 | Icons on the home page | `_data/socials.yml`                                                          |
 | Colors, fonts, spacing | `assets/css/main.scss`                                                       |
 | Journal tiles          | [`tools/journal-tiles/README.md`](tools/journal-tiles/README.md)             |
+| Site icon              | `tools/site-icon/make_icon.py`                                               |
 | Drawings in blog posts | [`tools/blog-illustrations/README.md`](tools/blog-illustrations/README.md)   |
 
 `_pages/photography.md` is switched off until there are photos. Add them to `assets/img/photography/`, with location data removed, then delete the `published: false` line.
