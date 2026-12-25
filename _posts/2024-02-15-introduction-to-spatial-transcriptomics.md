@@ -5,6 +5,7 @@ date: 2024-02-15 00:00:00 -0800
 description: How imaging-based and sequencing-based methods differ, and how to choose between them
 tags: spatial-transcriptomics bioinformatics
 categories: tutorials
+giscus_comments: true
 ---
 
 In February 2024 I gave an introductory talk on spatial transcriptomics at GenPALS, a quarterly bioinformatics seminar at UC Irvine. I had been analyzing spatial data from our mouse models for a few months at that point, and I wanted to give the overview I would have liked when I started. You can [watch the recording on YouTube](https://youtu.be/StpOgru1Wus), or read the summary below.

@@ -375,3 +375,32 @@ article > h2 > a[href*="publications"] {
 .cv li.list-group-item > .row p:not(.location) {
   font-weight: 300;
 }
+
+// Like button at the end of blog posts
+.post-like {
+  margin: 2rem 0;
+
+  button {
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 2rem;
+    background: transparent;
+    color: var(--global-theme-color);
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  button span {
+    color: inherit;
+  }
+
+  button:hover,
+  button[aria-pressed="true"] {
+    background: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
+
+  button[aria-pressed="true"] {
+    cursor: default;
+  }
+}

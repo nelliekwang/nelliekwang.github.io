@@ -1,0 +1,6 @@
+{% if page.layout == 'post' and site.goatcounter and page.likes != false %}
+  {% include like_button.liquid %}
+{% endif %}
+{% if site.giscus.repo_id and site.giscus.category_id %}
+  {% al_comments %}
+{% endif %}
