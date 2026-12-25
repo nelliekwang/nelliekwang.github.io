@@ -1,0 +1,377 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $purple-color: #0b6e75,
+  /* links and accents, light mode */ $cyan-color: #62c4c3,
+  /* links and accents, dark mode */ $max-content-width: {{site.max_width | default: "930px"}}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/* Site-specific styling */
+.post-title,
+.post-header h1,
+.navbar-brand,
+article h2,
+article h3 {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+/* CV page: dates and locations in one left-aligned column, details in the other */
+.cv ul.list-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cv li.list-group-item {
+  list-style: none;
+  margin: 0;
+  padding: 0.9rem 0;
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.cv .card-title {
+  margin-bottom: 0.75rem;
+}
+
+.cv li.list-group-item > .row {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  margin: 0;
+}
+
+.cv li.list-group-item > .row > div {
+  width: auto;
+  max-width: none;
+  margin: 0 !important;
+  padding: 0;
+  text-align: left !important;
+}
+
+.cv li.list-group-item table.table-cv,
+.cv li.list-group-item table.table-cv td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cv li.list-group-item table.table-cv .badge {
+  display: block;
+  min-width: 0 !important;
+  padding: 0;
+  background: none !important;
+  color: var(--global-theme-color) !important;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+
+.cv li.list-group-item p.location {
+  margin: 0.15rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+
+.cv li.list-group-item i.iconlocation {
+  display: none;
+}
+
+.cv li.list-group-item h6,
+.cv li.list-group-item > .row p:not(.location) {
+  margin: 0 0 0.2rem !important;
+  line-height: 1.5;
+}
+
+.cv li.list-group-item ul.items {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+@media (max-width: 767.98px) {
+  .cv li.list-group-item > .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.4rem;
+  }
+
+  .cv li.list-group-item table.table-cv tr {
+    display: inline-block;
+    margin-right: 0.75rem;
+  }
+}
+
+.cv li.list-group-item > .row::before,
+.cv li.list-group-item > .row::after {
+  content: none;
+}
+
+.cv li.list-group-item > .row > .date-column,
+.cv li.list-group-item > .row > div,
+.cv li.list-group-item > .row > div > table.table-cv {
+  position: static;
+  left: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none;
+}
+
+.cv li.list-group-item > .row > div > table.table-cv td {
+  padding: 0 !important;
+}
+
+.cv li.list-group-item h6 {
+  padding: 0 !important;
+}
+
+.cv li.list-group-item > .row ul.items {
+  margin: 0.35rem 0 0 !important;
+  padding: 0 0 0 1.1rem !important;
+}
+
+.cv li.list-group-item table.table-cv {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* The theme indents details by 1.5rem from this width up; use that as the column gap */
+@media (min-width: 768px) {
+  .cv li.list-group-item > .row {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .cv li.list-group-item > .row ul.items {
+    margin-left: 1.5rem !important;
+  }
+
+  .cv li.list-group-item > .row > div:first-child {
+    padding-top: 0.5rem !important;
+  }
+
+  .cv li.list-group-item {
+    padding: 0.6rem 0 0.9rem;
+  }
+}
+
+.post .post-header .cv-pdf-link a {
+  color: var(--global-theme-color);
+  font-size: 1rem;
+  text-decoration: underline;
+}
+
+/* Cream background in light mode; dark mode keeps the theme's own colors */
+:root {
+  --global-bg-color: #faf5e9;
+  --global-card-bg-color: #fffcf5;
+  --global-text-color-light: #6b675e;
+  --global-divider-color: rgba(70, 55, 20, 0.16);
+}
+
+html:not([data-theme="dark"]) #bibsearch {
+  background-color: var(--global-card-bg-color);
+}
+
+/* Always list every CV section in the sidebar, with no scroll bar */
+@media (min-width: 577px) {
+  #toc-sidebar.toc {
+    overflow: visible;
+  }
+}
+
+/* Page titles are lowercase; section headings are capitalized */
+article > h2 > a[href*="publications"] {
+  text-transform: capitalize;
+}
+
+/* Home page photo: smaller than the theme's default 30% of the page */
+.post .profile {
+  width: 100%;
+  max-width: 230px;
+}
+
+@media (max-width: 576px) {
+  .post .profile {
+    float: none !important;
+    margin: 0 auto 1.25rem;
+  }
+}
+
+/* Publication years in the accent color */
+.publications h2.bibliography {
+  color: var(--global-theme-color);
+}
+
+/* Journal tiles beside publications: original artwork in assets/img/publication_preview/ */
+.publications ol.bibliography li .abbr {
+  height: auto;
+}
+
+.publications ol.bibliography li .abbr img.preview {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin: 0.25rem 0 0;
+}
+
+.publications ol.bibliography li {
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 576px) {
+  .publications ol.bibliography li .abbr img.preview {
+    width: 80px;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.publications .preview-link {
+  display: inline-block;
+
+  img.preview {
+    transition: transform 0.15s ease;
+  }
+
+  &:hover img.preview,
+  &:focus-visible img.preview {
+    transform: translateY(-2px);
+  }
+}
+
+/* Hide the "Published Abstracts" title when the filter leaves no matching abstracts */
+.abstracts:not(:has(ol.bibliography > li:not(.unloaded))) .abstracts-title {
+  display: none;
+}
+
+/* Search matches: light teal behind the text so it stays readable */
+::highlight(search) {
+  background-color: #8cc7c3;
+  color: #000;
+}
+
+/* CV sections sit directly on the page instead of in boxes; the negative margin
+   cancels the theme's 1rem card padding so headings line up with the page title */
+.post article .cv .card {
+  margin-right: -15px;
+  margin-bottom: 0.75rem;
+  margin-left: -1rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.post article .cv .card .card-title {
+  margin-bottom: 0.5rem;
+}
+
+/* Contact icons at the bottom of the about page: equal spacing, one row on phones */
+.post .social .contact-icons {
+  display: flex;
+  justify-content: center;
+  font-size: 2.5rem;
+
+  a {
+    flex: 0 1 4rem;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  i {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+  }
+
+  i::before {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .post .social .contact-icons {
+    font-size: 2rem;
+  }
+}
+
+// Blog page: topic links sit beside the title (below it on phones)
+.blog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+}
+
+.blog-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+// Illustrations inside blog posts
+.post-illustration {
+  margin: 1.5rem 0 2rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  // One label under each of the three drawings
+  figcaption {
+    display: grid;
+    grid-template-columns: 25.5% 24.5% 50%;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  strong {
+    display: block;
+    font-family: "Source Serif 4", serif;
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+}
+
+// CV bullets and descriptions use the same light weight as the subtitles
+.cv li.list-group-item ul.items,
+.cv li.list-group-item > .row p:not(.location) {
+  font-weight: 300;
+}

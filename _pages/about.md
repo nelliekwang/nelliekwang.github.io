@@ -2,33 +2,25 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
+subtitle: MD-PhD student · Neurobiology & Behavior · University of California, Irvine
 
 profile:
   align: right
   image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
+  image_circular: false
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+selected_papers: true
+social: true
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: false
 
 latest_posts:
-  enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  enabled: false
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+I am an MD-PhD student at the University of California, Irvine, and a PhD candidate in Neurobiology & Behavior, advised by Vivek Swarup and Kim Green. Using novel mouse models and large multi-omics data, including single-cell spatial transcriptomics and mass-spectrometry bulk proteomics, I study how common and rare _APOE_ variants change the way cells in the brain respond to amyloid-β and tau pathology in Alzheimer's disease. My research is currently supported by an F30 fellowship from the National Institute on Aging.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+When I'm not in the lab, you can usually find me taking pictures of my friends, trying yummy plant-based foods, running, hiking, or singing in a [professional choir](https://www.pacificchorale.org/). If I'm not doing one of those things, I'm probably at home with my cats, dog, goldfish, and husband.
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+You can browse my [publications]({{ '/publications/' | relative_url }}), read my [curriculum vitae]({{ '/cv/' | relative_url }}), or find talks, tutorials, and notes on life as an MD-PhD student on the [blog]({{ '/blog/' | relative_url }}).
