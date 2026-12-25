@@ -8,6 +8,13 @@ overrides:
     upstream_sha256: eaff444ab8d7407008e422ecc4be3c56c586fe2397951d54dbfb6aef7fc2eac0
     local_sha256: b93b8ab14ad7d41994c1c9239fbb79de0926992048d4b97199b5c78565670e82
     acknowledged_at: "2026-12-24"
+  _includes/plugins/al_analytics_scripts.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.15
+    upstream_path: _includes/plugins/al_analytics_scripts.liquid
+    upstream_sha256: 49c4fa14ad2c1661585a569b79d9897b79c0f4ba7e2278b6c22ed1c0b95da116
+    local_sha256: 183200fb8bd869aec0c0124cba8cd0dafee28fd984e84444ef5ed763e7357bff
+    acknowledged_at: "2026-12-25"
   _layouts/bib.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
@@ -20,8 +27,8 @@ overrides:
     gem_version: 1.0.15
     upstream_path: assets/css/main.scss
     upstream_sha256: 437c6c911c596391413e435dc0ea7095e682e85c572c1fd3fff69f9597455b3e
-    local_sha256: 4355d84e23f2635e70ed10f2a67f81a49ed34999ab6cba54a5d770c30733b1ad
-    acknowledged_at: "2026-12-24"
+    local_sha256: f4c9a0827ea223aa520818534050c82ca5eaa5d3c2c5bac87f939e02a13f15a3
+    acknowledged_at: "2026-12-25"
   assets/js/theme.js:
     owner: al_folio_core
     gem_version: 1.0.15
